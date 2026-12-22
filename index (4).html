@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Ascent Classes | Coaching for Classes 8–12, JEE and NEET
+    </title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --fg:#0a0a0a;
+  --bg:#fff;
+  --panel:#f3f3f1;
+  --a:#ff4d00;
+  --p:clamp(16px,3vw,40px)
+}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0
+}
+body {
+  font:400 1rem/1.55 Geist,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  overflow-x:clip
+}
+a {
+  color:inherit;
+  text-decoration:none
+}
+img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+:focus-visible {
+  outline:2px solid var(--a);
+  outline-offset:3px
+}
+section {
+  padding:clamp(64px,10vw,150px) var(--p);
+  scroll-margin-top:40px
+}
+.bar {
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:100%;
+  background:var(--a);
+  transform:scaleX(0);
+  transform-origin:0;
+  z-index:20
+}
+nav {
+  position:fixed;
+  inset:0 0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  padding:14px var(--p);
+  background:#fffd;
+  z-index:10;
+  font-weight:500
+}
+nav b {
+  font-size:1.3rem
+}
+nav div {
+  display:flex;
+  gap:1.6rem
+}
+h1,h2 {
+  font-weight:600;
+  letter-spacing:-.05em;
+  line-height:.92
+}
+h1 {
+  font-size:clamp(3.4rem,13vw,13rem)
+}
+h2 {
+  font-size:clamp(2.4rem,6vw,5.5rem);
+  margin-bottom:1.2rem
+}
+h3 {
+  font-size:clamp(1.4rem,2.6vw,2.2rem);
+  letter-spacing:-.03em;
+  line-height:1.1
+}
+.hero {
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:2rem;
+  padding-top:100px;
+  padding-bottom:var(--p)
+}
+.hero p {
+  max-width:40ch;
+  font-size:1.2rem
+}
+.row {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:1.5rem
+}
+.btn {
+  display:inline-block;
+  padding:.8rem 1.4rem;
+  border:1.5px solid;
+  border-radius:99px;
+  font:600 1rem Geist,sans-serif;
+  cursor:pointer;
+  background:none;
+  color:inherit
+}
+.btn.s {
+  background:var(--fg);
+  border-color:var(--fg);
+  color:#fff
+}
+.btn.s:hover {
+  background:var(--a);
+  border-color:var(--a)
+}
+.why {
+  display:grid;
+  grid-template-columns:5fr 7fr;
+  gap:var(--p)
+}
+.why>div:first-child {
+  position:sticky;
+  top:100px;
+  align-self:start
+}
+.why article {
+  border-top:1.5px solid;
+  padding:1.2rem 0 3rem
+}
+.why article p {
+  max-width:52ch;
+  margin-top:.6rem
+}
+.courses {
+  background:var(--fg);
+  color:#fff
+}
+.courses ul {
+  list-style:none;
+  margin-top:2rem
+}
+.courses li {
+  display:grid;
+  grid-template-columns:5fr 5fr auto;
+  gap:1rem 2rem;
+  align-items:center;
+  padding:2rem 0;
+  border-top:1px solid #333
+}
+.courses li p {
+  color:#bbb
+}
+.courses li a {
+  text-decoration:underline;
+  text-underline-offset:4px
+}
+.courses li a:hover {
+  color:var(--a)
+}
+.gallery {
+  background:var(--panel)
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  margin-top:3rem
+}
+figure {
+  position:relative;
+  background:#d8d6d0;
+  border:8px solid #fff;
+  box-shadow:0 18px 40px #0002;
+  transition:transform .35s
+}
+figure:hover {
+  z-index:5;
+  transform:translateY(-8px)
+}
+figcaption {
+  position:absolute;
+  left:0;
+  bottom:0;
+  background:#fff;
+  padding:.4rem .8rem .1rem 0;
+  font-weight:600
+}
+.f1 {
+  grid-area:1/1/2/8;
+  aspect-ratio:4/3
+}
+.f2 {
+  grid-area:1/7/2/13;
+  aspect-ratio:3/4;
+  margin-top:22%;
+  z-index:2
+}
+.f3 {
+  grid-area:2/2/3/6;
+  aspect-ratio:4/5;
+  margin-top:-12%;
+  z-index:3
+}
+.f4 {
+  grid-area:2/6/3/12;
+  aspect-ratio:5/4;
+  margin-top:8%;
+  z-index:1
+}
+.f5 {
+  grid-area:3/1/4/7;
+  aspect-ratio:1;
+  margin-top:-4%;
+  z-index:2
+}
+.f6 {
+  grid-area:3/6/4/13;
+  aspect-ratio:16/11;
+  margin-top:14%;
+  z-index:3
+}
+.join {
+  background:var(--a);
+  color:#fff;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:var(--p)
+}
+form {
+  display:grid;
+  gap:1rem
+}
+label {
+  display:grid;
+  gap:.3rem;
+  font-weight:600
+}
+input,select {
+  width:100%;
+  font:inherit;
+  padding:.8rem;
+  border:0;
+  border-radius:8px;
+  background:#fff;
+  color:var(--fg)
+}
+.join .btn {
+  background:var(--fg);
+  border-color:var(--fg)
+}
+footer {
+  padding:2.5rem var(--p);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem
+}
+@media(max-width:760px) {
+  nav div {
+    display:none
+  }
+  .why,.join {
+    grid-template-columns:1fr
+  }
+  .why>div:first-child {
+    position:static
+  }
+  .courses li {
+    grid-template-columns:1fr
+  }
+  .f1 {
+    grid-column:1/12
+  }
+  .f2 {
+    grid-area:2/5/3/13;
+    margin-top:-10%
+  }
+  .f3 {
+    grid-area:3/1/4/9;
+    margin-top:-8%
+  }
+  .f4 {
+    grid-area:4/3/5/13;
+    margin-top:-6%
+  }
+  .f5 {
+    grid-area:5/1/6/10;
+    margin-top:-6%
+  }
+  .f6 {
+    grid-area:6/3/7/13;
+    margin-top:-8%
+  }
+}
+.hero {
+  color:#fff;
+  background:linear-gradient(#0003,#000c),url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1800&q=70") center/cover,#1c1a18
+}
+.hero .btn.s {
+  background:var(--a);
+  border-color:var(--a)
+}
+.f7 {
+  grid-area:4/2/5/7;
+  aspect-ratio:4/5;
+  margin-top:-8%;
+  z-index:4
+}
+.f8 {
+  grid-area:4/6/5/12;
+  aspect-ratio:4/3;
+  margin-top:10%;
+  z-index:2
+}
+.f9 {
+  grid-area:5/1/6/8;
+  aspect-ratio:5/4;
+  margin-top:-6%;
+  z-index:3
+}
+.f10 {
+  grid-area:5/7/6/13;
+  aspect-ratio:3/4;
+  margin-top:-2%;
+  z-index:4
+}
+@media(max-width:760px) {
+  .f7 {
+    grid-area:7/1/8/10;
+    margin-top:-6%
+  }
+  .f8 {
+    grid-area:8/3/9/13;
+    margin-top:-6%
+  }
+  .f9 {
+    grid-area:9/1/10/11;
+    margin-top:-6%
+  }
+  .f10 {
+    grid-area:10/4/11/13;
+    margin-top:-8%
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  figure {
+    transition:none
+  }
+}
+</style>
+  </head>
+  <body>
+    <div class="bar">
+    </div>
+    <nav>
+      <a href="#top">
+        <b>
+          Ascent Classes
+        </b>
+      </a>
+      <div>
+        <a href="#why">
+          Why us
+        </a>
+        <a href="#courses">
+          Courses
+        </a>
+        <a href="#gallery">
+          Gallery
+        </a>
+      </div>
+      <a class="btn s" href="#enquire">
+        Book a demo
+      </a>
+    </nav>
+    <main id="top">
+      <section class="hero">
+        <h1>
+          Learn it.
+          <br>
+          Then top it.
+        </h1>
+        <div class="row">
+          <p>
+            Coaching for Classes 8–12, JEE and NEET, with clear teaching, regular tests and time for every doubt.
+          </p>
+          <div>
+            <a class="btn s" href="#enquire">
+              Book a free demo class
+            </a>
+            <a class="btn" href="#courses">
+              See courses
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="why" id="why">
+        <div>
+          <h2>
+            Why study with us?
+          </h2>
+        </div>
+        <div>
+          <article>
+            <h3>
+              Concepts before shortcuts
+            </h3>
+            <p>
+              Every chapter starts with why it works, then moves to exam questions.
+            </p>
+          </article>
+          <article>
+            <h3>
+              Small batches
+            </h3>
+            <p>
+              Teachers know each student and notice early when someone is stuck.
+            </p>
+          </article>
+          <article>
+            <h3>
+              A test every week
+            </h3>
+            <p>
+              Students and parents see what is strong and what needs more practice.
+            </p>
+          </article>
+          <article>
+            <h3>
+              Doubt hours
+            </h3>
+            <p>
+              Set time after class to sit with a teacher and clear questions.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="courses" id="courses">
+        <h2>
+          Choose your course
+        </h2>
+        <ul>
+          <li>
+            <h3>
+              Foundation, Classes 8–10
+            </h3>
+            <p>
+              Maths and Science built from the basics, with a weekly chapter test.
+            </p>
+            <a href="#enquire" data-c="Foundation, Classes 8–10">
+              Ask about this course
+            </a>
+          </li>
+          <li>
+            <h3>
+              Science, Classes 11–12
+            </h3>
+            <p>
+              Physics, Chemistry, Maths and Biology alongside your board syllabus.
+            </p>
+            <a href="#enquire" data-c="Science, Classes 11–12">
+              Ask about this course
+            </a>
+          </li>
+          <li>
+            <h3>
+              JEE and NEET preparation
+            </h3>
+            <p>
+              Problem practice, timed mock tests and one-to-one review of mistakes.
+            </p>
+            <a href="#enquire" data-c="JEE and NEET preparation">
+              Ask about this course
+            </a>
+          </li>
+          <li>
+            <h3>
+              Commerce, Classes 11–12
+            </h3>
+            <p>
+              Accountancy, Economics and Business Studies with exam writing practice.
+            </p>
+            <a href="#enquire" data-c="Commerce, Classes 11–12">
+              Ask about this course
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="gallery" id="gallery">
+        <h2>
+          Life at Ascent
+        </h2>
+        <p>
+          Classrooms, study circles and late revision.
+        </p>
+        <div class="grid">
+          <figure class="f1">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=70" alt="Lecture hall sessions" loading="lazy">
+            <figcaption>
+              Lecture hall sessions
+            </figcaption>
+          </figure>
+          <figure class="f2">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70" alt="Group study" loading="lazy">
+            <figcaption>
+              Group study
+            </figcaption>
+          </figure>
+          <figure class="f3">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=70" alt="Notes and revision" loading="lazy">
+            <figcaption>
+              Notes and revision
+            </figcaption>
+          </figure>
+          <figure class="f4">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=70" alt="In the classroom" loading="lazy">
+            <figcaption>
+              In the classroom
+            </figcaption>
+          </figure>
+          <figure class="f5">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=70" alt="Doubt-solving together" loading="lazy">
+            <figcaption>
+              Doubt-solving together
+            </figcaption>
+          </figure>
+          <figure class="f6">
+            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=70" alt="Focused learning" loading="lazy">
+            <figcaption>
+              Focused learning
+            </figcaption>
+          </figure>
+          <figure class="f7">
+            <img src="https://images.pexels.com/photos/6958537/pexels-photo-6958537.jpeg" alt="ambitious students" loading="lazy">
+            <figcaption>
+              Ambitious students
+            </figcaption>
+          </figure>
+          <figure class="f8">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=70" alt="At the study desk" loading="lazy">
+            <figcaption>
+              At the study desk
+            </figcaption>
+          </figure>
+          <figure class="f9">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=70" alt="Writing practice" loading="lazy">
+            <figcaption>
+              Writing practice
+            </figcaption>
+          </figure>
+          <figure class="f10">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=70" alt="Our book corner" loading="lazy">
+            <figcaption>
+              Our book corner
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="join" id="enquire">
+        <div>
+          <h2>
+            Book a free demo class
+          </h2>
+          <p>
+            Sit in on one class before you decide. Your request opens in WhatsApp, ready to send.
+          </p>
+        </div>
+        <form id="f">
+          <label>
+            Student name
+            <input name="n" required autocomplete="name">
+          </label>
+          <label>
+            Phone number
+            <input name="t" type="tel" required autocomplete="tel">
+          </label>
+          <label>
+            Course
+            <select name="c">
+              <option>
+              Foundation, Classes 8–10
+            </option>
+            <option>
+            Science, Classes 11–12
+          </option>
+          <option>
+          JEE and NEET preparation
+        </option>
+        <option>
+        Commerce, Classes 11–12
+      </option>
+    </select>
+  </label>
+  <button class="btn s">
+    Send on WhatsApp
+  </button>
+</form>
+</section>
+</main>
+<footer>
+  <b>
+    Ascent Classes
+  </b>
+  <span>
+    Your address here
+  </span>
+  <span>
+    +91 98632 42498
+  </span>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+  const WHATSAPP = "919863242498";
+  const f = document.getElementById("f");
+  const bar = document.querySelector(".bar");
+
+  addEventListener(
+    "scroll",
+    () => {
+      bar.style.transform = `scaleX(${scrollY /
+        (document.documentElement.scrollHeight - innerHeight) || 0})`;
+    },
+    { passive: true }
+  );
+
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    open(
+      `https://wa.me/${WHATSAPP}?text=` +
+        encodeURIComponent(
+          `Demo class request\nName: ${f.n.value}\nPhone: ${f.t.value}\nCourse: ${f.c.value}`
+        ),
+      "_blank"
+    );
+  };
+
+  document.querySelectorAll("[data-c]").forEach((a) => {
+    a.onclick = () => (f.c.value = a.dataset.c);
+  });
+
+  if (
+    window.Lenis &&
+    !matchMedia("(prefers-reduced-motion:reduce)").matches
+  ) {
+    new Lenis({ autoRaf: true, anchors: true });
+  }
+</script>
+</body>
+</html>
